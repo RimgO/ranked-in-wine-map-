@@ -183,6 +183,17 @@ body{margin:0;padding:clamp(14px,4vw,40px) clamp(12px,3vw,28px);background:var(-
 </section>
 
 <section class="sk-card">
+<h2 class="sk-h">料理とのマリアージュ ― 誰が、どのワインを、何に合わせたか</h2>
+<p class="sk-p">評論家やソムリエ <b data-draw="pfig" data-field="nPerson">—</b> 人が記事で「合う」として挙げた、ワインと料理の組み合わせ <b data-draw="pfig" data-field="n">—</b> 組です。1本の帯が1組で、左から人物、ワイン(葡萄・タイプ)、料理の主素材の順につないでいます。牛肉には <b data-draw="pfig" data-field="nBeef">—</b> 組が集まりましたが、合わせたワインは <b data-draw="pfig" data-field="nBeefKinds">—</b> 系統に分かれ、泡や酒精強化も入っています。ピノ・ノワールは <b data-draw="pfig" data-field="nPinot">—</b> 組で、<b data-draw="pfig" data-field="nPinotFoods">—</b> 種類の素材にまたがりました。</p>
+<div class="sk-sankey-wrap"><div class="sk-sankey" data-draw="pairing">—</div></div>
+<p class="sk-note">箱にカーソルを合わせる(押す)と、そこを通る組み合わせだけが強調されます。帯を押すと下に理由と出典が出ます。ここで合わせているワインは各記事のもので、Top 50 の銘柄そのものではありません。葡萄の色は上の図と共通です。</p>
+<div class="sk-detail" data-draw="pdetail"></div>
+<div class="sk-wrap" style="margin-top:16px"><table class="sk-table">
+<thead><tr><th>人物</th><th>料理</th><th>ワイン</th><th>分類</th><th>理由</th><th>出典</th></tr></thead>
+<tbody data-draw="prows"></tbody></table></div>
+</section>
+
+<section class="sk-card">
 <h2 class="sk-h">全50本の一覧</h2>
 <div class="sk-wrap"><table class="sk-table">
 <thead><tr><th class="sk-num">順位</th><th>生産者</th><th>ワイン</th><th>国</th><th>産地</th><th class="sk-num">点数</th><th class="sk-num">価格</th><th>タイプ</th><th>葡萄</th><th>土壌</th><th>気候</th><th class="sk-num">度数</th></tr></thead>
@@ -198,16 +209,18 @@ body{margin:0;padding:clamp(14px,4vw,40px) clamp(12px,3vw,28px);background:var(-
 <li>主な葡萄は、ブレンドの中で最も比率が高い品種です。比率は販売店ページと評論家レビューの記載で、記載がないものは銘柄の一般的な構成です。</li>
 <li>土壌は7つ、気候は4つに大きく分けました。分類はこの可視化のためのもので、公式の区分ではありません。出典が「産地の一般的な説明」のものは、その銘柄の畑を個別に確認したものではありません。</li>
 <li>緯度・経度は産地や生産者の所在地から置いた概略値です。</li>
+<li>マリアージュの組み合わせは、各人物が記事の中で挙げたものを要約しています(出典は表の右端)。「料理の主素材」と「ワインの分類」はこの図のための大まかな分け方です。載せているのは本人が「合う」として挙げた組み合わせだけで、「合わない」とされた例や評価が明記されていない例は載せていません。人物の選び方は網羅的ではなく、公開記事で具体例を確認できた人に限っています。</li>
 </ul>
 </details>
 </div>
 <footer class="sk-foot">
-データ: <a href="data/wine.csv">wine.csv</a> ・ <a href="data/wine.json">wine.json</a> ・ 出典 <a href="https://top100-list.winespectator.com/">Wine Spectator Top 100</a> ・ 地図 <a href="https://github.com/topojson/world-atlas">world-atlas</a>(Natural Earth)<br>
+データ: <a href="data/wine.csv">wine.csv</a> ・ <a href="data/wine.json">wine.json</a> ・ <a href="data/pairing.csv">pairing.csv</a> ・ 出典 <a href="https://top100-list.winespectator.com/">Wine Spectator Top 100</a> ・ 地図 <a href="https://github.com/topojson/world-atlas">world-atlas</a>(Natural Earth)<br>
 Created by RinK
 </footer>
 <script src="js/d3.v7.min.js"></script>
 <script src="data/wine.js"></script>
 <script src="data/world.js"></script>
+<script src="data/pairing.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+﻿id,person,role,wine,group,dish,food,verdict,note,source,url
+1,田中克幸,ワイン評論家,ブルゴーニュ ルージュ 2009(ドミニク・ガロワ),ピノ・ノワール,ピッツァ クワトロ・フロマッジ,チーズ,好相性,ハーブで香りを持ち上げるとさらに合う,料理王国「初心者のためのワイン講座 最終回」,https://cuisine-kingdom.com/winetasting8/
+2,田中克幸,ワイン評論家,グルナッシュ・ルージュ 2009(ドメーヌ・ド・クリスティア),グルナッシュ,ハーブでマリネした丹波地鶏の炭焼き,鶏肉,好相性,ハーブの香りが橋渡しになる,料理王国「初心者のためのワイン講座 最終回」,https://cuisine-kingdom.com/winetasting8/
+3,田中克幸,ワイン評論家,シャトー・レ・ブイッス 2001(カオール、マルベック85%),マルベック,鴨のコンフィ,鴨・ジビエ,好相性,マスタードで酸を補うとさらに合う,料理王国「初心者のためのワイン講座 最終回」,https://cuisine-kingdom.com/winetasting8/
+4,田崎真也,ソムリエ(1995年 世界最優秀ソムリエ),グランポレール 山梨甲斐ノワール 特別仕込み 2016,日本の品種,甲州ワインビーフのロースト ふき味噌風味ソース,牛肉,好相性,青いスパイスの香りと酸が、ふき味噌の苦味と赤身に合う,鉄道チャンネル(2020年2月25日),https://tetsudo-ch.com/10077508.html
+5,田崎真也,ソムリエ(1995年 世界最優秀ソムリエ),ロリアン セラーマスター マスカット・ベーリーA 2018,日本の品種,鹿肉のミートボール(カシス風味),鴨・ジビエ,好相性,ベリーの香りと、酸のある果実のソースが重なる,鉄道チャンネル(2020年2月24日),https://tetsudo-ch.com/10077509.html
+6,田崎真也,ソムリエ(1995年 世界最優秀ソムリエ),マスカット・ベーリーA,日本の品種,照り焼き系の味付けの料理,和食(醤油・照り焼き),好相性,甘辛い味付けに合う,鉄道チャンネル(2020年2月24日),https://tetsudo-ch.com/10077509.html
+7,吉田まさきこ,ソムリエ(ワイングロッサリー代表),セガン・マニュエル ボーヌ 1er シャンピモン 2022,ピノ・ノワール,松茸の椀,きのこ,好相性,きのこと土や森の香りが重なり、穏やかな渋みが出汁を隠さない,サライ.jp(2026年11月20日),https://serai.jp/?p=1290808
+8,吉田まさきこ,ソムリエ(ワイングロッサリー代表),柔らかめのブルゴーニュ赤,ピノ・ノワール,椎茸やマッシュルームのソテー・煮込み,きのこ,好相性,きのこ料理は赤と合わせやすい,サライ.jp(2026年11月20日),https://serai.jp/?p=1290808
+9,吉田まさきこ,ソムリエ(ワイングロッサリー代表),柔らかめのブルゴーニュ赤,ピノ・ノワール,鶏肉・鴨・醤油を使った和食,和食(醤油・照り焼き),好相性,口当たりが柔らかく和食に寄り添う,サライ.jp(2026年11月20日),https://serai.jp/?p=1290808
+10,Madeline Puckette,Wine Folly 共同創業者,シャンパーニュ,泡,キャビア,魚介,好相性,泡と酸が塩気のある濃さを軽くする,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+11,Madeline Puckette,Wine Folly 共同創業者,ミュスカデ,その他の白,牡蠣,魚介,好相性,塩味と柑橘の風味で牡蠣がクリーミーに感じられる,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+12,Madeline Puckette,Wine Folly 共同創業者,リースリング(やや甘口),その他の白,鴨のオレンジソース,鴨・ジビエ,好相性,甘みと酸がほろ苦いソースに負けない,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+13,Madeline Puckette,Wine Folly 共同創業者,カベルネ・ソーヴィニヨン,カベルネ・ソーヴィニヨン,黒胡椒のステーキ,牛肉,好相性,胡椒の風味が共通し、ワインが果実味豊かに感じられる,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+14,Madeline Puckette,Wine Folly 共同創業者,ソーテルヌ,酒精強化・甘口,フォアグラ,パテ・フォアグラ,好相性,蜂蜜のような甘さがバターのような濃さと釣り合う,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+15,Madeline Puckette,Wine Folly 共同創業者,ヴィンテージ・ポート,酒精強化・甘口,スティルトン(青カビチーズ),チーズ,好相性,甘さと渋みが青カビの強い風味をなだめる,Wine Folly「6 Classic Perfect Pairings with Wine」,https://winefolly.com/lifestyle/6-perfect-pairings-wine/
+16,Jancis Robinson,ワイン評論家,Jansz Rosé 2017(タスマニア、ピノ・ノワールの泡),泡,牛肉(トライチップ),牛肉,好相性,果実味と泡が肉の噛みごたえと釣り合う,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+17,Jancis Robinson,ワイン評論家,ヴーヴ・クリコ ラ・グランダム ロゼ 2015,泡,牛肉(トライチップ),牛肉,好相性,ロゼのシャンパーニュが牛肉によく合った,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+18,Jancis Robinson,ワイン評論家,ヘンチキ キーントン・ユーフォニアム シラーズ 2019(バロッサ),シラー,牛肉(トライチップ),牛肉,好相性,凝縮感があり渋みが強すぎない。試した赤で最良,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+19,Tamlyn Currin,JancisRobinson.com のライター,ロゼのスパークリング,泡,ローストビーフ,牛肉,好相性,赤という通説に対して、ロゼの泡を推す,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+20,Tamlyn Currin,JancisRobinson.com のライター,セルシアル・マデイラ,酒精強化・甘口,ローストビーフ,牛肉,好相性,経験上よく合う,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+21,Tamlyn Currin,JancisRobinson.com のライター,酸の高い赤(サンジョヴェーゼなど),サンジョヴェーゼ,ハンガリー風グーラッシュ,トマト料理,好相性,トマトの酸には酸のあるワインが要る,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+22,Tamlyn Currin,JancisRobinson.com のライター,ランブルスコ(赤の微発泡、やや甘口),泡,鴨とキジのパテ,パテ・フォアグラ,好相性,素朴なパテにいちばん合った,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+23,Tara Q Thomas,JancisRobinson.com のライター,アシルティコ(サントリーニ、白),その他の白,ラムチョップのグリル,羊肉,好相性,塩気を感じる酸が脂を切る,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+24,Tara Q Thomas,JancisRobinson.com のライター,ジンファンデル、または胡椒の香るローヌの赤,ジンファンデル,ジューシーなハンバーガー(冬),牛肉,好相性,寒い季節には重みのある赤が合う,JancisRobinson.com「Wine with meat」,https://www.jancisrobinson.com/articles/wine-meat
+25,Fiona Beckett,フード&ワインライター,シャブリ,シャルドネ,牡蠣,魚介,好相性,定番の組み合わせとして挙げている,Matching Food & Wine,https://www.matchingfoodandwine.com/blogs/recent/tag/wine%20pairing
+26,Fiona Beckett,フード&ワインライター,ソーヴィニヨン・ブラン,ソーヴィニヨン・ブラン,山羊のチーズ,チーズ,好相性,最良の組み合わせの一つとして挙げている,Matching Food & Wine,https://www.matchingfoodandwine.com/blogs/recent/tag/wine%20pairing
+27,Fiona Beckett,フード&ワインライター,ピノ・ノワール,ピノ・ノワール,クリスピーダック,鴨・ジビエ,好相性,鴨と赤い果実の相性から,Matching Food & Wine,https://www.matchingfoodandwine.com/blogs/recent/tag/wine%20pairing

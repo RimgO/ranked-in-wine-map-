@@ -489,6 +489,128 @@
     el.append(thead, tb);
   };
 
+  // ---- マリアージュ: 人物 → ワイン → 料理 → 評価 ----
+  const PAIRS = (window.PAIRINGS || []).slice();
+  const P_ORDER = {
+    person: ['田中克幸', '田崎真也', '吉田まさきこ', 'Jancis Robinson', 'Tamlyn Currin', 'Tara Q Thomas', 'Madeline Puckette', 'Fiona Beckett'],
+    group: ['カベルネ・ソーヴィニヨン', 'シラー', 'ジンファンデル', 'サンジョヴェーゼ', 'マルベック', 'グルナッシュ', 'ピノ・ノワール', '日本の品種', '泡', 'シャルドネ', 'ソーヴィニヨン・ブラン', 'その他の白', '酒精強化・甘口'],
+    food: ['牛肉', '羊肉', 'トマト料理', '鶏肉', '鴨・ジビエ', 'きのこ', '和食(醤油・照り焼き)', 'パテ・フォアグラ', 'チーズ', '魚介'],
+    verdict: ['好相性', '合わない']
+  };
+  const P_HEAD = {person: '人物', group: 'ワイン(葡萄・タイプ)', food: '料理の主素材', verdict: '評価'};
+  const P_KEYS = ['person', 'group', 'food'];
+  const GROUP_X = {'マルベック': '#7b3f6b', '日本の品種': '#7a9e3a', '泡': '#5aa0c9', 'その他の白': '#c9b458', '酒精強化・甘口': '#8a5a44'};
+  const VERDICT_C = {'好相性': '#4a9d6f', '合わない': '#c2553b'};
+  const groupColor = (g) => GROUP_X[g] || grapeColor(g);
+  const top50Of = (g) => (GRAPES.indexOf(g) >= 0 && g !== 'その他' ? DATA.filter((d) => d.grape === g).length : null);
+  S.pColor = 'group'; S.pSel = null; S.pHover = null;
+
+  draws.pairing = (el) => {
+    el.replaceChildren();
+    const W = Math.max(640, el.clientWidth), unit = 15, gap = 10, top = 30, nodeW = 10, labelL = 138, labelR = 168;
+    const usable = W - labelL - labelR - nodeW;
+    const xs = [labelL, labelL + usable * 0.46, labelL + usable];
+    const idx = (r) => P_KEYS.map((k) => P_ORDER[k].indexOf(r[k]));
+    const present = P_KEYS.map((k) => P_ORDER[k].filter((n) => PAIRS.some((r) => r[k] === n)));
+    const totals = present.map((p) => PAIRS.length * unit + (p.length - 1) * gap);
+    const maxH = Math.max(...totals), H = top + maxH + 6;
+    const nodes = {};
+    P_KEYS.forEach((k, ci) => {
+      let y = top + (maxH - totals[ci]) / 2;
+      present[ci].forEach((name) => {
+        const n = PAIRS.filter((r) => r[k] === name).length;
+        nodes[ci + ':' + name] = {ci, key: k, name, x: xs[ci], y, h: n * unit, n, inUsed: 0, outUsed: 0};
+        y += n * unit + gap;
+      });
+    });
+    const links = [];
+    for (let ci = 0; ci < P_KEYS.length - 1; ci++) {
+      const a = P_KEYS[ci], b = P_KEYS[ci + 1];
+      const items = PAIRS.map((r) => ({r, s: nodes[ci + ':' + r[a]], t: nodes[(ci + 1) + ':' + r[b]], o: idx(r)}));
+      const cmp = (p, q) => { for (let i = 0; i < P_KEYS.length; i++) if (p.o[i] !== q.o[i]) return p.o[i] - q.o[i]; return p.r.id - q.r.id; };
+      items.slice().sort((p, q) => p.s.y - q.s.y || p.t.y - q.t.y || cmp(p, q)).forEach((it) => { it.y0 = it.s.y + it.s.outUsed; it.s.outUsed += unit; });
+      items.slice().sort((p, q) => p.t.y - q.t.y || p.s.y - q.s.y || cmp(p, q)).forEach((it) => { it.y1 = it.t.y + it.t.inUsed; it.t.inUsed += unit; });
+      items.forEach((it) => links.push({r: it.r, x0: it.s.x + nodeW, x1: it.t.x, y0: it.y0, y1: it.y1}));
+    }
+    const color = (r) => groupColor(r.group);
+    const focus = S.pHover || (S.pSel != null ? {key: 'id', name: S.pSel} : null);
+    const on = (r) => !focus || r[focus.key] === focus.name;
+    const svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', PAIRS.length + ' 組の組み合わせを、人物・ワイン・料理の順につないだサンキー図');
+    P_KEYS.forEach((k, i) => svg.append('text').attr('class', 'sk-colhead').attr('x', xs[i] + nodeW / 2).attr('y', 14).attr('text-anchor', 'middle').text(P_HEAD[k]));
+    const tip = h('div', 'sk-tip'); tip.hidden = true; el.append(tip);
+    const showTip = (ev, title, lines) => {
+      tip.replaceChildren(h('strong', null, title), ...lines.map((t) => h('span', null, t)));
+      tip.hidden = false;
+      const box = el.getBoundingClientRect();
+      let x = ev.clientX - box.left + 12;
+      if (x + tip.offsetWidth > el.clientWidth) x = ev.clientX - box.left - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, x) + 'px'; tip.style.top = (ev.clientY - box.top + 12) + 'px';
+    };
+    const hideTip = () => { tip.hidden = true; };
+    const setHover = (v) => { S.pHover = v; draw('pairing'); };
+    svg.append('g').selectAll('path').data(links).join('path').attr('class', 'sk-flow')
+      .attr('d', (l) => bandPath(l, unit - 1.5)).style('fill', (l) => color(l.r))
+      .style('opacity', (l) => (on(l.r) ? (focus ? 0.85 : 0.5) : 0.07))
+      .on('pointermove', (ev, l) => showTip(ev, l.r.dish + ' × ' + l.r.group, [l.r.person + '(' + l.r.role + ')', 'ワイン: ' + l.r.wine, '理由: ' + l.r.note]))
+      .on('pointerleave', hideTip)
+      .on('click', (ev, l) => { S.pSel = S.pSel === l.r.id ? null : l.r.id; S.pHover = null; draw('pairing'); draw('pdetail'); });
+    const g = svg.append('g');
+    Object.values(nodes).forEach((n) => {
+      const isOn = !focus || (focus.key === n.key ? focus.name === n.name : PAIRS.some((r) => r[n.key] === n.name && on(r)));
+      const rect = g.append('rect').attr('class', 'sk-node').attr('x', n.x).attr('y', n.y).attr('width', nodeW).attr('height', Math.max(2, n.h)).style('opacity', isOn ? 1 : 0.3);
+      if (n.ci === 1) rect.style('fill', groupColor(n.name));
+      const right = n.ci >= 2;
+      g.append('text').attr('x', right ? n.x + nodeW + 5 : n.x - 5).attr('y', n.y + n.h / 2 + 4)
+        .attr('text-anchor', right ? 'start' : 'end').style('opacity', isOn ? 1 : 0.35).text(n.name + ' ' + n.n);
+      g.append('rect').attr('class', 'sk-hit').attr('x', right ? n.x : n.x - 130).attr('y', n.y).attr('width', nodeW + 130).attr('height', Math.max(10, n.h))
+        .on('pointerenter', () => setHover({key: n.key, name: n.name}))
+        .on('pointermove', (ev) => {
+          const t50 = n.ci === 1 ? top50Of(n.name) : null;
+          showTip(ev, n.name, [n.n + ' 組'].concat(t50 != null ? ['Top 50 にこの葡萄が主体のワインは ' + t50 + ' 本'] : []));
+        })
+        .on('pointerleave', () => { hideTip(); if (S.pHover) setHover(null); })
+        .on('click', () => setHover(S.pHover && S.pHover.name === n.name ? null : {key: n.key, name: n.name}));
+    });
+    const lg = h('div', 'sk-legend');
+    present[1].forEach((n) => chip(lg, groupColor(n), n));
+    el.append(lg);
+  };
+  draws.pdetail = (el) => {
+    el.replaceChildren();
+    const r = PAIRS.find((q) => q.id === S.pSel);
+    if (!r) return;
+    el.append(h('h3', null, r.dish + ' × ' + r.wine), h('div', 'sk-sub', r.person + '(' + r.role + ')'));
+    const dl = h('dl', 'sk-dl');
+    const add = (t, v) => dl.append(h('dt', null, t), h('dd', null, v));
+    add('理由', r.note); add('料理の主素材', r.food); add('ワインの分類', r.group);
+    const t50 = top50Of(r.group);
+    if (t50 != null) add('Top 50 との関係', 'この葡萄が主体のワインは ' + t50 + ' 本');
+    el.append(dl);
+    const p = h('p', 'sk-note'), a = h('a', null, '出典: ' + r.source);
+    a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); el.append(p);
+  };
+  draws.prows = (tb) => {
+    tb.replaceChildren();
+    PAIRS.forEach((r) => {
+      const tr = h('tr');
+      [r.person, r.dish, r.wine, r.group, r.note].forEach((v, i) => tr.append(h('td', i === 2 || i === 4 ? 'sk-wraptd' : null, v)));
+      const td = h('td'), a = h('a', null, r.source);
+      a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; td.className = 'sk-wraptd'; td.append(a); tr.append(td);
+      tb.append(tr);
+    });
+  };
+  draws.pfig = (el) => {
+    const v = {
+      n: PAIRS.length, nPerson: new Set(PAIRS.map((r) => r.person)).size,
+      nBeef: PAIRS.filter((r) => r.food === '牛肉').length,
+      nBeefKinds: new Set(PAIRS.filter((r) => r.food === '牛肉').map((r) => r.group)).size,
+      nPinot: PAIRS.filter((r) => r.group === 'ピノ・ノワール').length,
+      nPinotFoods: new Set(PAIRS.filter((r) => r.group === 'ピノ・ノワール').map((r) => r.food)).size
+    }[el.dataset.field];
+    el.textContent = v == null ? '—' : String(v);
+  };
+
   function fillRows(tb, rows, cells) {
     tb.replaceChildren();
     rows.forEach((d) => {
@@ -536,7 +658,7 @@
       const w = document.documentElement.clientWidth;
       if (w === lastW) return;
       lastW = w;
-      ['map', 'scatter', 'strip', 'sankey'].forEach(draw);
+      ['map', 'scatter', 'strip', 'sankey', 'pairing'].forEach(draw);
     }, 150);
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
